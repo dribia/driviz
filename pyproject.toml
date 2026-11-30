@@ -58,8 +58,8 @@ docs = [
 ]
 lint = [
   "pandas-stubs>=2.2.3,<4",
-  "ruff==0.16.1",
-  "tombi==1.5.5",
+  "ruff==0.17.6",
+  "tombi==1.11.3",
   "ty==0.0.31",
   "vega-datasets>=0.9.0,<0.10",
 ]
