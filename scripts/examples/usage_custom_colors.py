@@ -18,7 +18,6 @@ color_mapping = {
 }
 chart = (
     alt.Chart(source)
-    .mark_arc()
     .encode(
         theta="value",
         color=alt.Color(
@@ -30,4 +29,5 @@ chart = (
             ),
         ),
     )
+    .mark_arc()
 )

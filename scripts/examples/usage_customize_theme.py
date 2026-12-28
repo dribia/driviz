@@ -10,10 +10,10 @@ theme.set_basic_colors()
 source = data.iowa_electricity()
 chart = (
     alt.Chart(source)
-    .mark_area()
     .encode(
         x="year:T",
         y=alt.Y("net_generation:Q").stack("normalize"),
         color="source:N",
     )
+    .mark_area()
 )

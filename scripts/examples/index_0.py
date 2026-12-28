@@ -12,5 +12,5 @@ base = alt.Chart(source).encode(
     color="values:N",
 )
 c1 = base.mark_arc(innerRadius=20, stroke="#fff")
-c2 = base.mark_text(radiusOffset=10).encode(text="values:Q")
+c2 = base.encode(text="values:Q").mark_text(radiusOffset=10)
 chart = c1 + c2

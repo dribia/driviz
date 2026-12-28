@@ -9,11 +9,11 @@ theme.set_basic_colors()
 source = data.stocks().sort_values(by="date").iloc[-100:]
 chart = (
     alt.Chart(source)
-    .mark_line()
     .encode(
         x=alt.X("date:T", title="Data"),
         y=alt.Y("price:Q", title="Preu"),
         color=alt.Color("symbol:N", title="Símbol"),
     )
     .properties(title="Estocs", width=600, height=300)
+    .mark_line()
 )

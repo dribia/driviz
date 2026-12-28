@@ -10,6 +10,6 @@ source = pd.DataFrame(
 )
 chart = (
     alt.Chart(source)
-    .mark_arc()
     .encode(theta="value", color=alt.Color("category:N", title="Category"))
+    .mark_arc()
 )
