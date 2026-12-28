@@ -1,4 +1,5 @@
 import random
+from typing import cast
 
 import altair as alt
 import numpy as np
@@ -43,4 +44,6 @@ text = (
     )
     .mark_text(dx=-15, dy=3, color="white")
 )
-chart = (bars + text).properties(title="Example chart", height=300)
+chart = (cast(alt.Chart, bars) + cast(alt.Chart, text)).properties(
+    title="Example chart", height=300
+)

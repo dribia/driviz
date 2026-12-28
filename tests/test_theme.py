@@ -1,8 +1,5 @@
 """Viz theme test module."""
 
-from collections.abc import Mapping
-from typing import Any
-
 import altair as alt
 import matplotlib as mpl
 
@@ -12,7 +9,7 @@ _default_mpl_params = mpl.rcParams.copy()
 _default_alt_theme = alt.theme.active
 
 
-def _compare_mpl_params(p1: Mapping[str, Any], p2: Mapping[str, Any]) -> bool:
+def _compare_mpl_params(p1: mpl.RcParams, p2: mpl.RcParams) -> bool:
     """Utility to compare matplotlib params excluding the backend."""
     _p1 = dict(p1)
     _p2 = dict(p2)
