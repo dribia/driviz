@@ -1,3 +1,5 @@
+from typing import cast
+
 import altair as alt
 import pandas as pd
 
@@ -12,5 +14,5 @@ base = alt.Chart(source).encode(
     color="values:N",
 )
 c1 = base.mark_arc(innerRadius=20, stroke="#fff")
-c2 = base.mark_text(radiusOffset=10).encode(text="values:Q")
-chart = c1 + c2
+c2 = base.encode(text="values:Q").mark_text(radiusOffset=10)
+chart = cast(alt.Chart, c1) + cast(alt.Chart, c2)

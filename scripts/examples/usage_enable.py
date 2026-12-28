@@ -1,4 +1,5 @@
 import random
+from typing import cast
 
 import altair as alt
 import numpy as np
@@ -24,7 +25,6 @@ random_df = pd.DataFrame(
 selection = alt.selection_point(fields=["site"], bind="legend")
 bars = (
     alt.Chart(random_df)
-    .mark_bar()
     .encode(
         x=alt.X("sum(yield):Q", stack="zero"),
         y=alt.Y("variety:N", title="Variety"),
@@ -32,15 +32,18 @@ bars = (
         opacity=alt.condition(selection, alt.value(1), alt.value(0.2)),
     )
     .add_params(selection)
+    .mark_bar()
 )
 text = (
     alt.Chart(random_df)
-    .mark_text(dx=-15, dy=3, color="white")
     .encode(
         x=alt.X("sum(yield):Q", stack="zero"),
         y=alt.Y("variety:N"),
         detail="site:N",
         text=alt.Text("sum(yield):Q", format=".1f"),
     )
+    .mark_text(dx=-15, dy=3, color="white")
 )
-chart = (bars + text).properties(title="Example chart", height=300)
+chart = (cast(alt.Chart, bars) + cast(alt.Chart, text)).properties(
+    title="Example chart", height=300
+)
